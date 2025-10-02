@@ -5,8 +5,29 @@
     <link rel="icon" type="image/svg+xml" href="./vite.svg" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Team Mehru</title>
-    <script type="module" crossorigin src="./assets/index-Dr1G-aLw.js"></script>
+
+    <!-- Main game script with cache-busting -->
+    <script type="module" crossorigin src="./assets/index-Dr1G-aLw.js?v=1.0.1"></script>
+
+    <!-- Fallback for older browsers -->
+    <script nomodule src="./assets/index-Dr1G-aLw.js?v=1.0.1"></script>
   </head>
   <body>
+    <!-- Canvas for the game -->
+    <canvas id="gameCanvas" style="display:block; margin:0 auto;"></canvas>
+
+    <!-- Mobile-friendly: require user interaction to enable sounds -->
+    <script>
+      const canvas = document.getElementById("gameCanvas");
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+
+      // Enable sound playback on mobile with first tap
+      canvas.addEventListener("click", () => {
+        if (typeof enableGameAudio === "function") {
+          enableGameAudio(); // call a function in your JS to unlock audio
+        }
+      });
+    </script>
   </body>
 </html>
